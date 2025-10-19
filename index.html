@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TR-08 Drum Machine Replica V8 - Effects Processor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/midi-styles.css">
+    <link rel="stylesheet" href="css/effects-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">TR-08 REPLICA</h1>
+            <p class="subtitle">Drum Machine Synthesizer with Sequencer & Presets</p>
+        </header>
+
+        <main class="drum-machine">
+            <!-- Preset Library Section -->
+            <section class="preset-library-section">
+                <div class="preset-header">
+                    <h2>🎵 Preset Library</h2>
+                    <button id="togglePresets" class="toggle-presets-btn">Show Presets</button>
+                </div>
+                
+                <div id="presetLibrary" class="preset-library hidden">
+                    <div class="genre-tabs" id="genreTabs">
+                        <!-- Tabs will be generated dynamically -->
+                    </div>
+                    
+                    <div class="preset-content">
+                        <div class="genre-description" id="genreDescription">
+                            Select a genre to see available presets
+                        </div>
+                        
+                        <div class="preset-grid" id="presetGrid">
+                            <!-- Preset cards will be generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección del Secuenciador -->
+            <section class="sequencer-section">
+                <div class="sequencer-header">
+                    <h2>16-Step Sequencer</h2>
+                    <div class="transport-controls">
+                        <button id="playSequencer" class="transport-btn play-transport">▶</button>
+                        <button id="stopSequencer" class="transport-btn stop-transport">■</button>
+                        <button id="resetSequencer" class="transport-btn reset-transport">↻</button>
+                        <div class="bpm-control">
+                            <label>BPM</label>
+                            <input type="number" id="bpmInput" min="60" max="200" value="120" step="1">
+                            <span id="bpmValue">120</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grid del secuenciador -->
+                <div class="sequencer-grid">
+                    <!-- Kick Row -->
+                    <div class="sequencer-row" data-instrument="kick">
+                        <div class="row-label">KICK</div>
+                        <div class="steps">
+                            <button class="step" data-step="0"></button>
+                            <button class="step" data-step="1"></button>
+                            <button class="step" data-step="2"></button>
+                            <button class="step" data-step="3"></button>
+                            <button class="step" data-step="4"></button>
+                            <button class="step" data-step="5"></button>
+                            <button class="step" data-step="6"></button>
+                            <button class="step" data-step="7"></button>
+                            <button class="step" data-step="8"></button>
+                            <button class="step" data-step="9"></button>
+                            <button class="step" data-step="10"></button>
+                            <button class="step" data-step="11"></button>
+                            <button class="step" data-step="12"></button>
+                            <button class="step" data-step="13"></button>
+                            <button class="step" data-step="14"></button>
+                            <button class="step" data-step="15"></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Snare Row -->
+                    <div class="sequencer-row" data-instrument="snare">
+                        <div class="row-label">SNARE</div>
+                        <div class="steps">
+                            <button class="step" data-step="0"></button>
+                            <button class="step" data-step="1"></button>
+                            <button class="step" data-step="2"></button>
+                            <button class="step" data-step="3"></button>
+                            <button class="step" data-step="4"></button>
+                            <button class="step" data-step="5"></button>
+                            <button class="step" data-step="6"></button>
+                            <button class="step" data-step="7"></button>
+                            <button class="step" data-step="8"></button>
+                            <button class="step" data-step="9"></button>
+                            <button class="step" data-step="10"></button>
+                            <button class="step" data-step="11"></button>
+                            <button class="step" data-step="12"></button>
+                            <button class="step" data-step="13"></button>
+                            <button class="step" data-step="14"></button>
+                            <button class="step" data-step="15"></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Hi-Hat Row -->
+                    <div class="sequencer-row" data-instrument="hihat">
+                        <div class="row-label">HI-HAT</div>
+                        <div class="steps">
+                            <button class="step" data-step="0"></button>
+                            <button class="step" data-step="1"></button>
+                            <button class="step" data-step="2"></button>
+                            <button class="step" data-step="3"></button>
+                            <button class="step" data-step="4"></button>
+                            <button class="step" data-step="5"></button>
+                            <button class="step" data-step="6"></button>
+                            <button class="step" data-step="7"></button>
+                            <button class="step" data-step="8"></button>
+                            <button class="step" data-step="9"></button>
+                            <button class="step" data-step="10"></button>
+                            <button class="step" data-step="11"></button>
+                            <button class="step" data-step="12"></button>
+                            <button class="step" data-step="13"></button>
+                            <button class="step" data-step="14"></button>
+                            <button class="step" data-step="15"></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Clap Row -->
+                    <div class="sequencer-row" data-instrument="clap">
+                        <div class="row-label">CLAP</div>
+                        <div class="steps">
+                            <button class="step" data-step="0"></button>
+                            <button class="step" data-step="1"></button>
+                            <button class="step" data-step="2"></button>
+                            <button class="step" data-step="3"></button>
+                            <button class="step" data-step="4"></button>
+                            <button class="step" data-step="5"></button>
+                            <button class="step" data-step="6"></button>
+                            <button class="step" data-step="7"></button>
+                            <button class="step" data-step="8"></button>
+                            <button class="step" data-step="9"></button>
+                            <button class="step" data-step="10"></button>
+                            <button class="step" data-step="11"></button>
+                            <button class="step" data-step="12"></button>
+                            <button class="step" data-step="13"></button>
+                            <button class="step" data-step="14"></button>
+                            <button class="step" data-step="15"></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tom Row -->
+                    <div class="sequencer-row" data-instrument="tom">
+                        <div class="row-label">TOM</div>
+                        <div class="steps">
+                            <button class="step" data-step="0"></button>
+                            <button class="step" data-step="1"></button>
+                            <button class="step" data-step="2"></button>
+                            <button class="step" data-step="3"></button>
+                            <button class="step" data-step="4"></button>
+                            <button class="step" data-step="5"></button>
+                            <button class="step" data-step="6"></button>
+                            <button class="step" data-step="7"></button>
+                            <button class="step" data-step="8"></button>
+                            <button class="step" data-step="9"></button>
+                            <button class="step" data-step="10"></button>
+                            <button class="step" data-step="11"></button>
+                            <button class="step" data-step="12"></button>
+                            <button class="step" data-step="13"></button>
+                            <button class="step" data-step="14"></button>
+                            <button class="step" data-step="15"></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cymbal Row -->
+                    <div class="sequencer-row" data-instrument="cymbal">
+                        <div class="row-label">CYMBAL</div>
+                        <div class="steps">
+                            <button class="step" data-step="0"></button>
+                            <button class="step" data-step="1"></button>
+                            <button class="step" data-step="2"></button>
+                            <button class="step" data-step="3"></button>
+                            <button class="step" data-step="4"></button>
+                            <button class="step" data-step="5"></button>
+                            <button class="step" data-step="6"></button>
+                            <button class="step" data-step="7"></button>
+                            <button class="step" data-step="8"></button>
+                            <button class="step" data-step="9"></button>
+                            <button class="step" data-step="10"></button>
+                            <button class="step" data-step="11"></button>
+                            <button class="step" data-step="12"></button>
+                            <button class="step" data-step="13"></button>
+                            <button class="step" data-step="14"></button>
+                            <button class="step" data-step="15"></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pattern Management -->
+                <div class="pattern-management">
+                    <div class="pattern-controls">
+                        <button id="savePattern" class="pattern-btn">Save Pattern</button>
+                        <button id="clearPattern" class="pattern-btn">Clear Pattern</button>
+                        <select id="patternSelect" class="pattern-select">
+                            <option value="">Select Pattern...</option>
+                        </select>
+                        <button id="loadPattern" class="pattern-btn">Load Pattern</button>
+                        <button id="deletePattern" class="pattern-btn danger">Delete Pattern</button>
+                    </div>
+                    <input type="text" id="patternName" placeholder="Pattern Name" class="pattern-name-input">
+                </div>
+            </section>
+
+            <!-- Song Mode Section -->
+            <section class="song-mode-section">
+                <div class="song-mode-header">
+                    <h2>🎼 Song Mode</h2>
+                    <div class="song-mode-controls">
+                        <button id="playSong" class="song-btn play-song-btn">▶ Play Song</button>
+                        <button id="stopSong" class="song-btn stop-song-btn">■ Stop</button>
+                        <button id="toggleSongMode" class="song-btn toggle-song-btn">Show Song Mode</button>
+                    </div>
+                </div>
+                
+                <div id="songModeContent" class="song-mode-content hidden">
+                    <!-- Add Pattern Controls -->
+                    <div class="add-pattern-section">
+                        <h3>Add Pattern to Song</h3>
+                        <div class="add-pattern-options">
+                            <button id="addCurrentPattern" class="add-pattern-btn">
+                                ➕ Add Current Pattern
+                            </button>
+                            <button id="addFromPresets" class="add-pattern-btn">
+                                📚 Add from Presets
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Song Timeline -->
+                    <div class="song-timeline-section">
+                        <div class="song-timeline-header">
+                            <h3>Song Timeline</h3>
+                            <div class="song-info">
+                                <span id="songTotalPatterns" class="song-stat">0 patterns</span>
+                                <span id="songTotalLoops" class="song-stat">0 loops</span>
+                                <span id="songDuration" class="song-stat">0:00</span>
+                            </div>
+                        </div>
+                        
+                        <div id="songTimeline" class="song-timeline">
+                            <div class="empty-timeline">
+                                <p>No patterns added yet</p>
+                                <p class="hint">Add patterns using the buttons above</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pattern Dialog (Modal) -->
+                    <div id="patternNameDialog" class="modal hidden">
+                        <div class="modal-content">
+                            <h3>Name Your Pattern</h3>
+                            <input type="text" id="patternNameInput" placeholder="e.g., Intro, Verse, Chorus..." class="pattern-name-field">
+                            <div class="loop-control">
+                                <label>Loops:</label>
+                                <input type="number" id="patternLoopsInput" min="1" max="16" value="1" class="loops-input">
+                            </div>
+                            <div class="modal-buttons">
+                                <button id="confirmAddPattern" class="modal-btn confirm-btn">Add</button>
+                                <button id="cancelAddPattern" class="modal-btn cancel-btn">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Song Management -->
+                    <div class="song-management">
+                        <h3>Song Management</h3>
+                        <div class="song-management-controls">
+                            <button id="clearSong" class="song-manage-btn danger">Clear Song</button>
+                            <button id="saveSong" class="song-manage-btn">Save Song</button>
+                            <select id="savedSongsSelect" class="saved-songs-select">
+                                <option value="">Select saved song...</option>
+                            </select>
+                            <button id="loadSong" class="song-manage-btn">Load</button>
+                            <button id="deleteSong" class="song-manage-btn danger">Delete</button>
+                            <button id="exportSong" class="song-manage-btn">Export JSON</button>
+                            <button id="importSong" class="song-manage-btn">Import JSON</button>
+                        </div>
+                        <input type="text" id="songNameInput" placeholder="Song name..." class="song-name-input">
+                        <input type="file" id="importSongFile" accept=".json" class="hidden">
+                    </div>
+                </div>
+            </section>
+
+            <!-- MIDI Section -->
+            <section class="midi-section">
+                <div class="midi-header">
+                    <h2>🎹 MIDI Control</h2>
+                    <div class="midi-status-bar">
+                        <span id="midiDeviceCount" class="midi-device-count">0 in / 0 out</span>
+                        <span id="midiStatus" class="midi-status"></span>
+                    </div>
+                    <button id="toggleMIDIPanel" class="toggle-midi-btn">Show MIDI Settings</button>
+                </div>
+                
+                <div id="midiPanel" class="midi-panel hidden">
+                    <!-- MIDI Devices -->
+                    <div class="midi-devices-section">
+                        <h3>MIDI Devices</h3>
+                        <div class="midi-device-selectors">
+                            <div class="midi-selector-group">
+                                <label>MIDI Input:</label>
+                                <select id="midiInputSelect" class="midi-select">
+                                    <option value="">No Input</option>
+                                </select>
+                            </div>
+                            <div class="midi-selector-group">
+                                <label>MIDI Output:</label>
+                                <select id="midiOutputSelect" class="midi-select">
+                                    <option value="">No Output</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="refreshMIDIDevices" class="midi-btn">🔄 Refresh Devices</button>
+                    </div>
+                    
+                    <!-- MIDI Clock Sync -->
+                    <div class="midi-clock-section">
+                        <h3>MIDI Clock Sync</h3>
+                        <div class="midi-clock-controls">
+                            <label class="midi-checkbox-label">
+                                <input type="checkbox" id="midiClockEnable" class="midi-checkbox">
+                                <span>Enable MIDI Clock Sync</span>
+                            </label>
+                            <div id="midiClockBPM" class="midi-clock-bpm">Waiting for clock...</div>
+                        </div>
+                        <p class="midi-hint">Sync sequencer BPM with external MIDI clock</p>
+                    </div>
+                    
+                    <!-- MIDI Mapping -->
+                    <div class="midi-mapping-section">
+                        <h3>Note Mapping</h3>
+                        <div class="midi-mapping-info">
+                            <p>Default MIDI Note Map (General MIDI Drums):</p>
+                            <div class="midi-default-mapping">
+                                <span class="midi-map-item"><strong>C1 (36)</strong> → KICK</span>
+                                <span class="midi-map-item"><strong>D1 (38)</strong> → SNARE</span>
+                                <span class="midi-map-item"><strong>E1 (40)</strong> → CLAP</span>
+                                <span class="midi-map-item"><strong>F#1 (42)</strong> → HI-HAT</span>
+                                <span class="midi-map-item"><strong>A1 (45)</strong> → TOM</span>
+                                <span class="midi-map-item"><strong>C#2 (49)</strong> → CYMBAL</span>
+                            </div>
+                        </div>
+                        
+                        <div class="midi-learn-controls">
+                            <h4>MIDI Learn</h4>
+                            <p class="midi-hint">Click instrument, then play a MIDI note to map</p>
+                            <div class="midi-learn-buttons">
+                                <button class="midi-learn-btn" data-learn="kick">Learn KICK</button>
+                                <button class="midi-learn-btn" data-learn="snare">Learn SNARE</button>
+                                <button class="midi-learn-btn" data-learn="hihat">Learn HI-HAT</button>
+                                <button class="midi-learn-btn" data-learn="clap">Learn CLAP</button>
+                                <button class="midi-learn-btn" data-learn="tom">Learn TOM</button>
+                                <button class="midi-learn-btn" data-learn="cymbal">Learn CYMBAL</button>
+                            </div>
+                        </div>
+                        
+                        <div id="midiMappingList" class="midi-mapping-list">
+                            <!-- Dynamic mapping list -->
+                        </div>
+                    </div>
+                    
+                    <!-- MIDI Output Settings -->
+                    <div class="midi-output-section">
+                        <h3>MIDI Output</h3>
+                        <label class="midi-checkbox-label">
+                            <input type="checkbox" id="midiOutputEnable" class="midi-checkbox">
+                            <span>Send MIDI notes when sequencer plays</span>
+                        </label>
+                        <p class="midi-hint">Route sequencer to DAW or external devices</p>
+                    </div>
+                    
+                    <!-- Import/Export Mapping -->
+                    <div class="midi-config-section">
+                        <h3>Configuration</h3>
+                        <div class="midi-config-buttons">
+                            <button id="exportMIDIMapping" class="midi-btn">📤 Export Mapping</button>
+                            <button id="importMIDIMapping" class="midi-btn">📥 Import Mapping</button>
+                            <input type="file" id="importMIDIMappingFile" accept=".json" class="hidden">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de visualización de forma de onda -->
+            <section class="waveform-section">
+                <h2>Waveform Display</h2>
+                <canvas id="waveformCanvas" width="800" height="150"></canvas>
+            </section>
+
+            <!-- Sección de instrumentos -->
+            <section class="instruments-section">
+                <div class="instrument-row">
+                    <!-- KICK DRUM -->
+                    <div class="instrument" data-instrument="kick">
+                        <div class="instrument-header">
+                            <h3>KICK</h3>
+                            <button class="play-btn" data-sound="kick">▶</button>
+                        </div>
+                        <div class="controls">
+                            <div class="control">
+                                <label>Pitch</label>
+                                <input type="range" min="20" max="200" value="60" step="1" class="slider" data-param="pitch">
+                                <span class="value">60</span>
+                            </div>
+                            <div class="control">
+                                <label>Decay</label>
+                                <input type="range" min="0.1" max="2" value="0.5" step="0.05" class="slider" data-param="decay">
+                                <span class="value">0.5</span>
+                            </div>
+                            <div class="control">
+                                <label>Tone</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="tone">
+                                <span class="value">0.5</span>
+                            </div>
+                            <div class="control">
+                                <label>Character</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="character">
+                                <span class="value">0.5</span>
+                                <span class="character-label">Punchy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SNARE DRUM -->
+                    <div class="instrument" data-instrument="snare">
+                        <div class="instrument-header">
+                            <h3>SNARE</h3>
+                            <button class="play-btn" data-sound="snare">▶</button>
+                        </div>
+                        <div class="controls">
+                            <div class="control">
+                                <label>Pitch</label>
+                                <input type="range" min="100" max="400" value="200" step="5" class="slider" data-param="pitch">
+                                <span class="value">200</span>
+                            </div>
+                            <div class="control">
+                                <label>Decay</label>
+                                <input type="range" min="0.05" max="1" value="0.2" step="0.05" class="slider" data-param="decay">
+                                <span class="value">0.2</span>
+                            </div>
+                            <div class="control">
+                                <label>Snap</label>
+                                <input type="range" min="0" max="1" value="0.7" step="0.05" class="slider" data-param="snap">
+                                <span class="value">0.7</span>
+                            </div>
+                            <div class="control">
+                                <label>Character</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="character">
+                                <span class="value">0.5</span>
+                                <span class="character-label">Crispy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HI-HAT CLOSED -->
+                    <div class="instrument" data-instrument="hihat">
+                        <div class="instrument-header">
+                            <h3>HI-HAT</h3>
+                            <button class="play-btn" data-sound="hihat">▶</button>
+                        </div>
+                        <div class="controls">
+                            <div class="control">
+                                <label>Pitch</label>
+                                <input type="range" min="3000" max="10000" value="6000" step="100" class="slider" data-param="pitch">
+                                <span class="value">6000</span>
+                            </div>
+                            <div class="control">
+                                <label>Decay</label>
+                                <input type="range" min="0.01" max="0.3" value="0.05" step="0.01" class="slider" data-param="decay">
+                                <span class="value">0.05</span>
+                            </div>
+                            <div class="control">
+                                <label>Color</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="color">
+                                <span class="value">0.5</span>
+                            </div>
+                            <div class="control">
+                                <label>Character</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="character">
+                                <span class="value">0.5</span>
+                                <span class="character-label">Semi-Open</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instrument-row">
+                    <!-- CLAP -->
+                    <div class="instrument" data-instrument="clap">
+                        <div class="instrument-header">
+                            <h3>CLAP</h3>
+                            <button class="play-btn" data-sound="clap">▶</button>
+                        </div>
+                        <div class="controls">
+                            <div class="control">
+                                <label>Pitch</label>
+                                <input type="range" min="500" max="2000" value="1000" step="50" class="slider" data-param="pitch">
+                                <span class="value">1000</span>
+                            </div>
+                            <div class="control">
+                                <label>Decay</label>
+                                <input type="range" min="0.05" max="0.5" value="0.15" step="0.01" class="slider" data-param="decay">
+                                <span class="value">0.15</span>
+                            </div>
+                            <div class="control">
+                                <label>Density</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="density">
+                                <span class="value">0.5</span>
+                            </div>
+                            <div class="control">
+                                <label>Character</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="character">
+                                <span class="value">0.5</span>
+                                <span class="character-label">Natural</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOM -->
+                    <div class="instrument" data-instrument="tom">
+                        <div class="instrument-header">
+                            <h3>TOM</h3>
+                            <button class="play-btn" data-sound="tom">▶</button>
+                        </div>
+                        <div class="controls">
+                            <div class="control">
+                                <label>Pitch</label>
+                                <input type="range" min="80" max="300" value="150" step="5" class="slider" data-param="pitch">
+                                <span class="value">150</span>
+                            </div>
+                            <div class="control">
+                                <label>Decay</label>
+                                <input type="range" min="0.1" max="1.5" value="0.4" step="0.05" class="slider" data-param="decay">
+                                <span class="value">0.4</span>
+                            </div>
+                            <div class="control">
+                                <label>Tone</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="tone">
+                                <span class="value">0.5</span>
+                            </div>
+                            <div class="control">
+                                <label>Character</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="character">
+                                <span class="value">0.5</span>
+                                <span class="character-label">Warm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CYMBAL -->
+                    <div class="instrument" data-instrument="cymbal">
+                        <div class="instrument-header">
+                            <h3>CYMBAL</h3>
+                            <button class="play-btn" data-sound="cymbal">▶</button>
+                        </div>
+                        <div class="controls">
+                            <div class="control">
+                                <label>Pitch</label>
+                                <input type="range" min="4000" max="12000" value="8000" step="100" class="slider" data-param="pitch">
+                                <span class="value">8000</span>
+                            </div>
+                            <div class="control">
+                                <label>Decay</label>
+                                <input type="range" min="0.5" max="3" value="1.5" step="0.1" class="slider" data-param="decay">
+                                <span class="value">1.5</span>
+                            </div>
+                            <div class="control">
+                                <label>Metallic</label>
+                                <input type="range" min="0" max="1" value="0.7" step="0.05" class="slider" data-param="metallic">
+                                <span class="value">0.7</span>
+                            </div>
+                            <div class="control">
+                                <label>Character</label>
+                                <input type="range" min="0" max="1" value="0.5" step="0.05" class="slider" data-param="character">
+                                <span class="value">0.5</span>
+                                <span class="character-label">Bright</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Effects Section -->
+            <section class="effects-section">
+                <div class="effects-header">
+                    <h2>🎛️ Effects Processor</h2>
+                    <button id="toggleEffects" class="toggle-effects-btn">Show Effects</button>
+                </div>
+                
+                <div id="effectsPanel" class="effects-panel hidden">
+                    <!-- Instrument Selector Tabs -->
+                    <div class="effects-instrument-tabs">
+                        <button class="effects-tab active" data-instrument="kick">KICK</button>
+                        <button class="effects-tab" data-instrument="snare">SNARE</button>
+                        <button class="effects-tab" data-instrument="hihat">HI-HAT</button>
+                        <button class="effects-tab" data-instrument="clap">CLAP</button>
+                        <button class="effects-tab" data-instrument="tom">TOM</button>
+                        <button class="effects-tab" data-instrument="cymbal">CYMBAL</button>
+                    </div>
+
+                    <!-- Effects Grid Container -->
+                    <div class="effects-grid">
+                        <!-- REVERB -->
+                        <div class="effect-module reverb-module">
+                            <div class="effect-header">
+                                <h3>🌊 REVERB</h3>
+                                <label class="effect-bypass">
+                                    <input type="checkbox" class="effect-bypass-toggle" data-effect="reverb">
+                                    <span class="bypass-label">OFF</span>
+                                </label>
+                            </div>
+                            <div class="effect-controls">
+                                <div class="effect-control">
+                                    <label>Mix</label>
+                                    <input type="range" min="0" max="1" value="0" step="0.01" 
+                                           class="effect-slider" data-effect="reverb" data-param="mix">
+                                    <span class="effect-value">0%</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Room Size</label>
+                                    <input type="range" min="0" max="1" value="0.5" step="0.01" 
+                                           class="effect-slider" data-effect="reverb" data-param="roomSize">
+                                    <span class="effect-value">50%</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Decay Time</label>
+                                    <input type="range" min="0.1" max="5" value="2" step="0.1" 
+                                           class="effect-slider" data-effect="reverb" data-param="decayTime">
+                                    <span class="effect-value">2.0s</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Type</label>
+                                    <select class="effect-select" data-effect="reverb" data-param="type">
+                                        <option value="room" selected>Room</option>
+                                        <option value="hall">Hall</option>
+                                        <option value="plate">Plate</option>
+                                        <option value="spring">Spring</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DELAY -->
+                        <div class="effect-module delay-module">
+                            <div class="effect-header">
+                                <h3>⏱️ DELAY</h3>
+                                <label class="effect-bypass">
+                                    <input type="checkbox" class="effect-bypass-toggle" data-effect="delay">
+                                    <span class="bypass-label">OFF</span>
+                                </label>
+                            </div>
+                            <div class="effect-controls">
+                                <div class="effect-control">
+                                    <label>Mix</label>
+                                    <input type="range" min="0" max="1" value="0" step="0.01" 
+                                           class="effect-slider" data-effect="delay" data-param="mix">
+                                    <span class="effect-value">0%</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Time</label>
+                                    <input type="range" min="0.01" max="2" value="0.25" step="0.01" 
+                                           class="effect-slider" data-effect="delay" data-param="time">
+                                    <span class="effect-value">250ms</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Feedback</label>
+                                    <input type="range" min="0" max="0.9" value="0.3" step="0.01" 
+                                           class="effect-slider" data-effect="delay" data-param="feedback">
+                                    <span class="effect-value">30%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DISTORTION -->
+                        <div class="effect-module distortion-module">
+                            <div class="effect-header">
+                                <h3>🔥 DISTORTION</h3>
+                                <label class="effect-bypass">
+                                    <input type="checkbox" class="effect-bypass-toggle" data-effect="distortion">
+                                    <span class="bypass-label">OFF</span>
+                                </label>
+                            </div>
+                            <div class="effect-controls">
+                                <div class="effect-control">
+                                    <label>Mix</label>
+                                    <input type="range" min="0" max="1" value="0" step="0.01" 
+                                           class="effect-slider" data-effect="distortion" data-param="mix">
+                                    <span class="effect-value">0%</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Drive</label>
+                                    <input type="range" min="0" max="1" value="0.5" step="0.01" 
+                                           class="effect-slider" data-effect="distortion" data-param="drive">
+                                    <span class="effect-value">50%</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Type</label>
+                                    <select class="effect-select" data-effect="distortion" data-param="type">
+                                        <option value="soft" selected>Soft Clip</option>
+                                        <option value="hard">Hard Clip</option>
+                                        <option value="fuzz">Fuzz</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SATURATION -->
+                        <div class="effect-module saturation-module">
+                            <div class="effect-header">
+                                <h3>🎚️ SATURATION</h3>
+                                <label class="effect-bypass">
+                                    <input type="checkbox" class="effect-bypass-toggle" data-effect="saturation">
+                                    <span class="bypass-label">OFF</span>
+                                </label>
+                            </div>
+                            <div class="effect-controls">
+                                <div class="effect-control">
+                                    <label>Amount</label>
+                                    <input type="range" min="0" max="1" value="0.5" step="0.01" 
+                                           class="effect-slider" data-effect="saturation" data-param="amount">
+                                    <span class="effect-value">50%</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Warmth</label>
+                                    <input type="range" min="0" max="1" value="0.5" step="0.01" 
+                                           class="effect-slider" data-effect="saturation" data-param="warmth">
+                                    <span class="effect-value">50%</span>
+                                </div>
+                                <div class="effect-control">
+                                    <label>Type</label>
+                                    <select class="effect-select" data-effect="saturation" data-param="type">
+                                        <option value="tape" selected>Tape</option>
+                                        <option value="tube">Tube</option>
+                                        <option value="console">Console</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Effects Presets -->
+                    <div class="effects-presets-section">
+                        <h3>Effect Presets</h3>
+                        <div class="effects-preset-buttons">
+                            <button class="effects-preset-btn" data-preset="clean">Clean</button>
+                            <button class="effects-preset-btn" data-preset="roomAmbience">Room Ambience</button>
+                            <button class="effects-preset-btn" data-preset="echoDelay">Echo Delay</button>
+                            <button class="effects-preset-btn" data-preset="heavyDistortion">Heavy Distortion</button>
+                            <button class="effects-preset-btn" data-preset="vintageTape">Vintage Tape</button>
+                            <button class="effects-preset-btn" data-preset="dubEchoes">Dub Echoes</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Master Controls -->
+            <section class="master-section">
+                <h2>Master Controls</h2>
+                <div class="master-controls">
+                    <div class="control">
+                        <label>Master Volume</label>
+                        <input type="range" min="0" max="1" value="0.7" step="0.01" id="masterVolume" class="slider">
+                        <span class="value">0.7</span>
+                    </div>
+                    <div class="control">
+                        <label>Master Reverb</label>
+                        <input type="range" min="0" max="1" value="0.2" step="0.05" id="masterReverb" class="slider">
+                        <span class="value">0.2</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section class="export-section">
+                <h2>Export Audio</h2>
+                <div class="export-controls">
+                    <div class="export-options">
+                        <div class="option-group">
+                            <label>Sample Rate</label>
+                            <select id="sampleRate">
+                                <option value="44100">44.1 kHz (CD Quality)</option>
+                                <option value="48000" selected>48 kHz (Professional)</option>
+                                <option value="96000">96 kHz (Hi-Res)</option>
+                                <option value="192000">192 kHz (Studio)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>Bit Depth</label>
+                            <select id="bitDepth">
+                                <option value="16">16-bit</option>
+                                <option value="24" selected>24-bit</option>
+                                <option value="32">32-bit Float</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>Duration (s)</label>
+                            <input type="number" id="exportDuration" min="1" max="10" value="2" step="0.5">
+                        </div>
+                    </div>
+                    <div class="export-buttons">
+                        <button id="exportBtn" class="export-btn">Export WAV</button>
+                        <div id="exportStatus" class="export-status"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>TR-08 Replica - Web Audio Drum Synthesizer | Use headphones for better experience</p>
+        </footer>
+    </div>
+
+    <script src="js/effects-processor.js"></script>
+    <script src="js/audio-engine.js"></script>
+    <script src="js/waveform-visualizer.js"></script>
+    <script src="js/audio-export.js"></script>
+    <script src="js/sequencer.js"></script>
+    <script src="js/preset-library.js"></script>
+    <script src="js/song-mode.js"></script>
+    <script src="js/midi-controller.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
